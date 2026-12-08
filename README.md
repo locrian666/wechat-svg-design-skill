@@ -1,8 +1,12 @@
-# wechat-atelier · 公众号美术工坊
+# wechat-svg-design · 公众号 SVG 互动长图设计师
 
 让 AI 助手为你的微信公众号做**有设计感的 SVG 互动长图**：先读你的文字和照片，定一套只属于这篇的美术方向，再做成整屏海报式的长图，加上折叠、翻书、翻牌这类点击互动。最后输出一个网页，点“复制全文”就能粘进公众号编辑器。
 
 ![五篇长图的首屏](docs/images/hero.jpg)
+
+> **English**: An Agent Skill (Claude Code / any coding agent that reads `SKILL.md`) that art-directs and builds interactive SVG long-image posts for WeChat Official Accounts — fold/expand, tap animations, copy-paste ready, tested on real WeChat.
+>
+> 关键词：公众号 SVG、微信 SVG 交互、互动推文、点击展开、长图排版、公众号排版设计、Agent Skill、Claude Code skill
 
 - **一篇一个世界**：月历、孔版印刷、构成色块、霓虹、纸雕、文人水墨、胶片、档案、蓝晒……从内容里推导，不套模板。
 - **互动就是内容本身**：点日历上的红圈、翻开月报、按倒一根毛，而不是“点击查看更多”的按钮。
@@ -46,24 +50,24 @@
 - 系统：macOS 上开发和测试；Linux、Windows 上 Chrome 路径可自动识别，未逐项测试。
 
 ### 2. 装进你的 AI 助手
-`wechat-atelier/` 文件夹就是一个标准的 Agent Skill（入口是 `SKILL.md`）。
+`wechat-svg-design/` 文件夹就是一个标准的 Agent Skill（入口是 `SKILL.md`）。
 
 **Claude Code**
 ```bash
-git clone https://github.com/locrian666/wechat-atelier.git
-cp -r wechat-atelier/wechat-atelier ~/.claude/skills/
+git clone https://github.com/locrian666/wechat-svg-design-skill.git
+cp -r wechat-svg-design-skill/wechat-svg-design ~/.claude/skills/
 ```
 只想在某个项目里用，就放到那个项目的 `.claude/skills/` 下。重开会话后，说“帮我做一篇公众号互动长图”就会自动调用。
 
-**其他支持 `SKILL.md` 的工具**：把 `wechat-atelier/` 放进它的 skills 目录（具体位置看该工具的文档）。
+**其他支持 `SKILL.md` 的工具**：把 `wechat-svg-design/` 放进它的 skills 目录（具体位置看该工具的文档）。
 
-**不支持 skill 的 AI 助手**（任何能读文件、跑命令的编程助手都行）：把 `wechat-atelier/` 放在工作目录里，开头对它说：
-> 先完整读 `wechat-atelier/SKILL.md`，严格按里面的流程做。`S` 指 `wechat-atelier/` 这个目录。
+**不支持 skill 的 AI 助手**（任何能读文件、跑命令的编程助手都行）：把 `wechat-svg-design/` 放在工作目录里，开头对它说：
+> 先完整读 `wechat-svg-design/SKILL.md`，严格按里面的流程做。`S` 指 `wechat-svg-design/` 这个目录。
 
 要求：模型能执行命令行，最好能看图片。不能看图的模型照样能跑完检查，但要你自己翻看 `shots/` 里的截图把关。
 
 ### 3. 公众号档案（可选，建议填）
-复制 `wechat-atelier/assets/profile.json` 改成你的号，存为例如 `wechat-profiles/我的号.json`：
+复制 `wechat-svg-design/assets/profile.json` 改成你的号，存为例如 `wechat-profiles/我的号.json`：
 
 | 字段 | 填什么 |
 |---|---|
@@ -126,7 +130,7 @@ cp -r wechat-atelier/wechat-atelier ~/.claude/skills/
 
 **拿不准某种动画写法在微信里能不能用**
 ```bash
-node wechat-atelier/scripts/selftest.mjs 自检
+node wechat-svg-design/scripts/selftest.mjs 自检
 ```
 把生成的 `自检/selftest.html` 粘成一篇草稿，预览到手机逐块点，哪块不动就是哪种写法被删了。已实测可用：animate、set、animateTransform、animateMotion、描线、`click + 1.9s` 这类延迟、放大 14 倍的折叠。
 
@@ -147,7 +151,7 @@ node wechat-atelier/scripts/selftest.mjs 自检
 ## 仓库里有什么
 
 ```
-wechat-atelier/            ← skill 本体（装这个文件夹）
+wechat-svg-design/            ← skill 本体（装这个文件夹）
   SKILL.md                 流程总纲，AI 从这里读起
   references/              质量线、美术方向、配色、动效库、公众号 SVG 限制、长图结构、粘贴排障
   kits/                    工具箱：照片调色与外框、各风格构件、40 多种动作、道具小剧场、角色
@@ -159,10 +163,10 @@ docs/images/               本页效果图
 
 手动跑检查：
 ```bash
-node wechat-atelier/scripts/build.mjs <项目目录> --profile <档案.json>
-node wechat-atelier/scripts/browser.mjs lint <项目目录>
-node wechat-atelier/scripts/browser.mjs tap <项目目录>/dist/preview.html <项目目录>/shots
-node wechat-atelier/scripts/browser.mjs read <项目目录>/dist/preview.html <项目目录>/shots/read
+node wechat-svg-design/scripts/build.mjs <项目目录> --profile <档案.json>
+node wechat-svg-design/scripts/browser.mjs lint <项目目录>
+node wechat-svg-design/scripts/browser.mjs tap <项目目录>/dist/preview.html <项目目录>/shots
+node wechat-svg-design/scripts/browser.mjs read <项目目录>/dist/preview.html <项目目录>/shots/read
 ```
 
 ## 已知限制

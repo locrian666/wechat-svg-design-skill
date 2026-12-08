@@ -1,9 +1,9 @@
 ---
-name: wechat-atelier
+name: wechat-svg-design
 description: 有强设计感的微信公众号 SVG 互动长图。先读用户的文字和图片（取色、判断照片性格），据此定一套美术方向（纸雕、孔版、杂志大片、古风水墨/宫廷、胶片电影、档案票据、摩登、西海岸、蓝晒等十余种，或新造一种），再做成整屏海报式的长图，配 40 多种按叙事意图分类的点击、折叠、循环动效和答题、测一测、寻宝、翻牌、分支剧情等读者互动玩法，输出可一键复制到公众号编辑器的网页。用户提到公众号 SVG、互动推文、动效长图、点击展开、公众号设计、“做得高级/有设计感一点”，或要把故事、知识、活动、品牌内容做成好看的推送时使用，也适用于只做首屏、封面或一段互动。普通文字排版、小红书、小程序不用它。Designs art-directed, interactive SVG long-image posts for WeChat Official Accounts (mp.weixin.qq.com).
 ---
 
-# 公众号美术工坊
+# 公众号 SVG 互动长图设计师
 
 产物：`dist/preview.html`，用户打开、点“复制全文”、粘进编辑器。不登录、不代发。需要 Node 22+ 和 Chrome（或 Edge/Chromium，找不到时设 `CHROME_PATH`），无需安装依赖。`S` 指本目录。
 
