@@ -1,0 +1,22 @@
+{
+  "name": "公众号名",
+  "author": "署名",
+  "positioning": "一句话：给谁看，讲什么",
+  "voice": {
+    "tone": "直接、具体、像懂行的朋友",
+    "do": ["先给结果再讲过程"],
+    "dont": ["不用感叹号堆情绪"],
+    "samples": ["从旧文章里摘 2-3 句最像这个号的原话"]
+  },
+  "theme": {
+    "accent": "#E5397F",
+    "text": "#2b2f36",
+    "muted": "#8a909c",
+    "soft": "#f5f6f8",
+    "fontSize": 16,
+    "lineHeight": 1.85,
+    "heading": "bar"
+  },
+  "cover": "封面视觉要点：底色、字、常用元素",
+  "signoff": "落款，可为空"
+}

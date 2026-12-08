@@ -1,0 +1,1 @@
+hero sealA a0 a1 a2 a3 a4 sealB b5 b6 b7 b8 b9 end
