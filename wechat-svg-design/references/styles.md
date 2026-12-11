@@ -38,4 +38,32 @@
 一篇只挑一两件做记忆点。构件堆满就成了模板。
 
 ## 字体
-系统字体，Mac 上可用：宋体、楷体、行楷、隶变、魏碑、圆体、苹方；Didot、Bodoni、Futura、Rockwell、American Typewriter 等。字被渲染进图片，读者手机不需要装字体，但**商用/机构号发布前请确认授权**。手机端浮动的 SVG 文字只能用系统默认字体。
+系统字体，Mac 上可用：宋体、楷体、行楷、隶变、圆体、苹方；Didot、Bodoni、Futura、Rockwell、American Typewriter 等。`motifs.F` 里有对应的键。
+
+2026-12 在一台 macOS 15 上实测（渲染样张逐个看过）：
+| 角色 | 字体（font-family） | `F` 键 | 适合 |
+|---|---|---|---|
+| 展示 | 报隶 `Baoli SC` | `baoli` | 手绘招牌、活动名、章名，粗、有笔触 |
+| 展示 | 宋体 `Songti SC`（900） | `song` | 正式、杂志、新闻 |
+| 展示 | 行楷 `Xingkai SC`、隶变 `Libian SC` | `xing` `li` | 古风 |
+| 正文/内容 | 宋体、苹方、兰亭黑 `Lantinghei SC` | `song` `hei` `lanting` | 节目名、正文 |
+| 标签 | 圆体 `Yuanti SC`、雅痞 `Yuppy SC` | `round` `yuppy` | 社团名、编号、按钮 |
+| 手写批注 | 手札体 `Hannotate SC`、翩翩体 `HanziPen SC` | `hand` `pen` | **慎用**：用户评价“太土”。批注优先用英文花体（`Snell Roundhand`，`lettering.SCRIPT`）或小号圆体 |
+| 可爱 | 娃娃体 `Wawati SC` | `wawa` | 萌系对话、儿童题材 |
+报隶也被评价为“土”：展示字别指望一款现成的“有个性”的中文字体，改用下面的**图形字**。
+
+### 图形字（花体）：`kits/lettering.mjs`
+标题、店名、章名、结尾这些“门面字”，用普通字体（宋体 900、Didot、Futura、Snell Roundhand）当骨架，再用图形做出花样。全部画在**位图层**的 `<svg>` 里（浏览器渲染成图片），所以渐变、滤镜、`textPath`、id 都能用；叠层里不行。
+| 函数 | 效果 | 用在 |
+|---|---|---|
+| `block(text,{x,y,size,font,face,side,depth,glow})` | 立体招牌字：渐变字面 + 斜下挤出厚度 + 深色描边 + 高光细线 + 光晕 | 店名、合计数字、徽章字母 |
+| `neon(text,{x,y,size,font=SCRIPT,c})` | 霓虹花体：光晕 + 灯管 + 白芯 | “Re:”、“Good night” 这种一两个词 |
+| `arc(text,{cx,cy,r,a0,a1})` | 沿圆弧排字 | 徽章外圈、拱形招牌 |
+| `ribbon(cx,cy,w,h,{text})` | 飘带（中段 + 折回的尾巴） | 副标题、“今晚上架” |
+| `swash(x,y,w,{flip})` | 卷草花饰线 | 标题两侧、结尾一句话两侧 |
+| `sparkle(x,y,r)` | 四角星 | 点缀，一屏 3–5 颗 |
+| `badge(cx,cy,r)` | 扇贝边圆徽章 + 双圈 | 章节字母、店章 |
+| `awning(w,h)` · `bulbPts/bulbsBase/bulbsChase` | 条纹遮阳篷 · 招牌跑马灯（底座进位图，亮灯进叠层） | 首屏店门口、结尾店面 |
+中文门面字用 `block`，英文花体用 `neon` 或 SCRIPT 直接写；一篇里霓虹最多两处，立体字一种配色贯穿。
+
+**没装、会悄悄退成别的字**：魏碑 `Weibei SC`、`STXingkai`（样张里变成等宽字）。用之前先渲染一行样张看一眼，退字时 lint 查不出来。字被渲染进图片，读者手机不需要装字体，但**商用/机构号发布前请确认授权**。手机端浮动的 SVG 文字只能用系统默认字体。

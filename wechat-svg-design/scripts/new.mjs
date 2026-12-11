@@ -55,7 +55,7 @@ B.end = () => { let y = 80, b = ''; b += T(X0, y, CW, 44, C.end, { f: F.F.song, 
 
 // ---------- 两遍 ----------
 const ORDER = ['hero', ...C.ch.flatMap((_, i) => ['seal' + i, 'body' + i]), 'end'];
-for (const n of ORDER) HS[n] = Math.round(B[n]().h / 2) * 2;           // 第一遍：量高（取偶数）
+for (const n of ORDER) HS[n] = Math.ceil(B[n]().h / 10) * 10;         // 第一遍：量高（取 10 的倍数：按 1.2 倍渲染才是整像素）
 { let a = 0; for (const n of ORDER) { Y0[n] = a; a += HS[n]; } TOTAL = a; }
 for (const d of ['art', 'svg', 'panels', 'images']) fs.mkdirSync(d, { recursive: true });
 const hasOv = {};
